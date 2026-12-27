@@ -33,15 +33,15 @@ Laboratório completo: https://github.com/wcarolf/laboratorio-acesso-remoto-linu
 
 ### Manipulando arquivos — listagem e curingas (dezembro de 2026)
 
-- `ls | more` — para quando o terminal não tem barra de rolagem: a listagem é exibida por páginas; para sair, Ctrl+C (ou `q`), e avança com espaço
-- Ctrl+L — limpa o terminal
-- Tab — completa nome de arquivo; Tab duas vezes mostra todas as opções
-- `ls p*` — o asterisco é curinga: lista tudo que começa com a letra indicada, incluindo o conteúdo dos diretórios que casam com o padrão
+- `ls | more` — para quando o terminal não tem barra de rolagem: a listagem é exibida por páginas; para sair, Ctrl+C
+- Ctrl+L — apaga as mensagens para limpar o terminal
+- Tab — usar o `ls` com alguma inicial + Tab para ele completar (só completa se existe); `ls p` + Tab duas vezes dá várias opções
+- `ls p*` — arquivos e diretórios; a vantagem do asterisco é que ele lista o conteúdo dos diretórios e lá dentro mostra os arquivos
 - `ls [mg]*` — colchetes significam "um caractere dentre esses": lista o que começa com m ou g (sem vírgula dentro dos colchetes)
 - `ls [^mg]*` — o `^` logo após o `[` nega: lista tudo que não começa com m nem g
 - `cd ~` — vai para o diretório do usuário
-- `touch arquivo` — cria arquivo vazio; se já existe, só atualiza a data de modificação
-- `ls nomedoarquivo*` — encontra o arquivo criado pelo início do nome
+- `touch` — cria arquivos
+- `ls nomedoarquivo*` — para encontrar o arquivo criado
 - `ls nomedoarquivo[123]*` — encontra vários arquivos numerados de uma vez
 - `ls nomedoarquivo[1-3]*` — mesma coisa usando faixa de números
 
