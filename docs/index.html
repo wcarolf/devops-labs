@@ -120,7 +120,7 @@ footer{padding-bottom:150px}
 .inner{min-height:0;overflow:hidden}
 .inner>:first-child{margin-top:14px}
 .folder .mission{border-radius:16px;overflow:hidden;background:rgba(160,220,255,.05);border-color:rgba(160,230,255,.22)}
-.clock{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font:.75rem 'JetBrains Mono',monospace;color:var(--muted)}
+.clock{margin-top:16px;font:.85rem 'JetBrains Mono',monospace;color:var(--muted)}
 html.fx-off .panel,html.fx-off .sign{transition:none}
 </style></head><body>
 <nav aria-label="Principal"><div class="wrap"><strong>ACFM//</strong><a href="#sobre">Quem sou</a><a href="#missoes">Projetos</a><a href="#inventario">Habilidades</a><a href="#jornada">Estudos</a><a href="#contato">Contato</a><button type="button" id="fx">Desativar efeitos</button></div></nav>
@@ -130,7 +130,7 @@ html.fx-off .panel,html.fx-off .sign{transition:none}
 <p class="role">Infraestrutura · Cloud · DevOps</p>
 <p class="type" aria-hidden="true">&gt; <span id="type">investigando a causa raiz</span><i></i></p>
 <p class="sub">Busco estágio ou vaga júnior. Pratico em laboratório com Linux, SSH e AWS EC2, e documento o que faço.</p>
-<p class="clock"><span id="br"></span><span id="you"></span></p>
+<p class="clock" id="hello"></p>
 <div class="cta"><a class="btn fill" href="#missoes">Ver projetos</a><a class="btn" href="https://www.linkedin.com/in/anacarolinyfmachado/">LinkedIn</a></div></div></header>
 <main class="wrap">
 <section id="sobre"><h2>Quem sou</h2><div class="about">
@@ -280,7 +280,7 @@ function lofiEngine(ac){
 (()=>{
 const $=id=>document.getElementById(id),play=$('play'),vol=$('vol');
 const names={lofi:'lofi para relaxar',synth:'synthwave para animar'};
-const byHour=()=>{const h=new Date().getHours();return h>=6&&h<18?'synth':'lofi'};
+const byHour=()=>{const h=+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'America/Sao_Paulo'}).slice(0,2);return h>=6&&h<18?'synth':'lofi'};
 let st=byHour(),chosen=false,on=false,ac,fx,timer;
 const level=()=>vol.value/100*1.5;
 function tick(){fx.schedule(ac.currentTime+.6);timer=setTimeout(tick,100)}
@@ -354,10 +354,11 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
  document.querySelectorAll('.folder').forEach(f=>{const me=f===t.parentElement&&open;f.classList.toggle('open',me);f.querySelector('.tab').setAttribute('aria-expanded',me)});
  if(open)setTimeout(()=>{const y=t.getBoundingClientRect().top;if(y<60)scrollBy({top:y-80,behavior:'auto'})},650);
 }));
-const br=document.getElementById('br'),you=document.getElementById('you');
-function clock(){const d=new Date(),o={hour:'2-digit',minute:'2-digit'},h=d.getHours();
- br.textContent='Brasília '+d.toLocaleTimeString('pt-BR',{...o,timeZone:'America/Sao_Paulo'});
- you.textContent=(h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', aí são '+d.toLocaleTimeString('pt-BR',o)}
-clock();setInterval(clock,5000);
+const hello=document.getElementById('hello');
+function clock(){
+ const t=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'America/Sao_Paulo'}),h=+t.slice(0,2);
+ hello.textContent=(h<5?'Boa madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Recrutador! Agora são '+t+' (horário de Brasília).';
+}
+clock();setInterval(clock,1000);
 })();
 </script></body></html>
