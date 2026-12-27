@@ -77,16 +77,34 @@ html.fx-off #rain{display:none}
 #lofi button{background:var(--y);color:#000;border:0;width:34px;height:34px;cursor:pointer;font-size:.9rem}
 #lofi button:focus-visible,#lofi input:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 #lofi input{width:80px;accent-color:var(--y)}
-@media(max-width:720px){#lofi span{display:none}}
+@media(max-width:720px){#lofi span:not(#eq){display:none}}
 footer{padding-bottom:100px}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--y);transform-origin:0 0;transform:scaleX(0);z-index:10}
 html.fx-off #bar{display:none}
+#lofi #rainbtn[aria-pressed="false"]{background:transparent;border:1px solid var(--line);filter:grayscale(1);opacity:.6}
+.type{font:.95rem 'JetBrains Mono',monospace;color:var(--c);margin-bottom:12px;min-height:1.6em}
+.type i{display:inline-block;width:8px;height:1em;background:var(--y);margin-left:4px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+nav a.here{color:var(--y);text-shadow:0 0 10px var(--y)}
+.mission{position:relative}
+.js .mission.rv.on{transition:opacity .9s ease,transform .25s ease,border-color .2s,box-shadow .25s}
+.mission:hover{box-shadow:0 14px 40px rgba(63,224,232,.16)}
+.mission::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(252,238,10,.10),transparent 60%)}
+.mission:hover::after{opacity:1}
+#eq{display:flex;align-items:flex-end;gap:2px;height:18px}
+#eq b{width:3px;height:4px;background:var(--c)}
+#lofi.playing #eq b{animation:eq .7s ease-in-out infinite alternate}
+#eq b:nth-child(2){animation-delay:-.4s!important}#eq b:nth-child(3){animation-delay:-.2s!important}#eq b:nth-child(4){animation-delay:-.55s!important}
+@keyframes eq{to{height:18px}}
+html.fx-off .mission{transform:none!important}
+html.fx-off .mission::after{display:none}
 </style></head><body>
 <nav aria-label="Principal"><div class="wrap"><strong>ACFM//</strong><a href="#sobre">Quem sou</a><a href="#missoes">Projetos</a><a href="#inventario">Habilidades</a><a href="#jornada">Estudos</a><a href="#contato">Contato</a><button type="button" id="fx">Desativar efeitos</button></div></nav>
 <header><canvas id="rain" aria-hidden="true"></canvas><div class="wrap hero">
 <p class="kicker">São Paulo · Redes de Computadores</p>
 <h1>Ana <span>Caroliny</span></h1>
 <p class="role">Infraestrutura · Cloud · DevOps</p>
+<p class="type" aria-hidden="true">&gt; <span id="type">investigando a causa raiz</span><i></i></p>
 <p class="sub">Busco estágio ou vaga júnior. Pratico em laboratório com Linux, SSH e AWS EC2, e documento o que faço.</p>
 <div class="cta"><a class="btn fill" href="#missoes">Ver projetos</a><a class="btn" href="https://www.linkedin.com/in/anacarolinyfmachado/">LinkedIn</a></div></div></header>
 <main class="wrap">
@@ -140,44 +158,61 @@ const fx=document.getElementById('fx');
 function setFx(off){document.documentElement.classList.toggle('fx-off',off);fx.textContent=off?'Ativar efeitos':'Desativar efeitos'}
 try{setFx(localStorage.getItem('fx')==='off')}catch(e){}
 fx.addEventListener('click',()=>{const off=!document.documentElement.classList.contains('fx-off');setFx(off);try{localStorage.setItem('fx',off?'off':'on')}catch(e){}});
-</script><div id="lofi" role="group" aria-label="Música lo-fi"><button type="button" id="play" aria-label="Tocar música">▶</button><span>lo-fi</span><input type="range" id="vol" min="0" max="100" value="35" aria-label="Volume"></div>
+</script><div id="lofi" role="group" aria-label="Música lo-fi"><button type="button" id="play" aria-label="Tocar música">▶</button><span id="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span>synth lo-fi</span><button type="button" id="rainbtn" aria-label="Chuva" aria-pressed="true">🌧</button><input type="range" id="vol" min="0" max="100" value="50" aria-label="Volume"></div>
 <script>
-(()=>{
-const play=document.getElementById('play'),vol=document.getElementById('vol');
-let ac,out,noise,timer,step=0,next=0,on=false;
-const chords=[[50,57,60,65],[55,59,65,69],[48,55,59,64],[45,55,60,64]],hz=n=>440*2**((n-69)/12);
-function init(){
- ac=new(window.AudioContext||window.webkitAudioContext)();
- out=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;out.connect(lp);lp.connect(ac.destination);
- noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- const c=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),v=c.getChannelData(0);for(let i=0;i<v.length;i++)v[i]=Math.random()<.0004?(Math.random()-.5)*.5:(Math.random()-.5)*.006;
- const s=ac.createBufferSource();s.buffer=c;s.loop=true;s.connect(out);s.start();
-}
-function env(t,peak,len){const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(out);return g}
-function tone(t,f,peak,len,type){const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=Math.random()*10-5;o.connect(env(t,peak,len));o.start(t);o.stop(t+len)}
-function hit(t,peak,len,type,f){const s=ac.createBufferSource(),b=ac.createBiquadFilter();s.buffer=noise;b.type=type;b.frequency.value=f;s.connect(b);b.connect(env(t,peak,len));s.start(t);s.stop(t+len)}
-function kick(t){const o=ac.createOscillator();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);o.connect(env(t,.5,.3));o.start(t);o.stop(t+.3)}
-function schedule(){
- const e=60/74/2;
- while(next<ac.currentTime+.3){
-  const i=step%8,ch=chords[Math.floor(step/8)%4],t=next+(i%2?e*.16:0);
-  if(i===0){ch.forEach((n,k)=>tone(t+k*.03,hz(n),.09,e*7.5,'triangle'));tone(t,hz(ch[0]-12),.16,e*4,'sine')}
-  if(i===0||i===5)kick(t);
-  if(i===2||i===6)hit(t,.16,.18,'bandpass',1800);
-  hit(t,i%2?.03:.05,.05,'highpass',7000);
-  if((i===3||i===6)&&Math.random()<.6)tone(t,hz(ch[1+Math.floor(Math.random()*3)]+12),.05,e*2,'sine');
-  next+=e;step++;
+function lofiEngine(ac){
+ const sr=ac.sampleRate,hz=n=>440*2**((n-69)/12);
+ const master=ac.createGain(),comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);
+ const G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g};
+ const F=(type,f,to)=>{const b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;b.connect(to);return b};
+ const music=G(1,master),pump=G(1,music),rain=G(1,master);
+ const ir=ac.createBuffer(2,sr*3,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}
+ const rev=ac.createConvolver();rev.buffer=ir;rev.connect(G(.5,music));
+ const echo=ac.createDelay(1),fb=ac.createGain();echo.delayTime.value=60/78*.75;fb.gain.value=.38;echo.connect(F('lowpass',1800,fb));fb.connect(echo);echo.connect(G(.6,music));
+ const noise=ac.createBuffer(1,sr*4,sr),nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const loop=(to,rate)=>{const s=ac.createBufferSource();s.buffer=noise;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,Math.random()*3)};
+ loop(F('highpass',900,F('lowpass',6500,G(.05,rain))),1);
+ loop(F('lowpass',500,G(.09,rain)),.6);
+ function env(t,peak,att,len,to){const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(to);return g}
+ function osc(t,type,f,len,to,det){const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=det||0;o.connect(to);o.start(t);o.stop(t+len+.05)}
+ function burst(t,len,to){const s=ac.createBufferSource();s.buffer=noise;s.connect(to);s.start(t,Math.random()*2);s.stop(t+len+.05)}
+ const chords=[[45,57,60,64,71],[41,57,60,64,69],[38,57,60,64,65],[40,56,59,62,69]];
+ const e=60/78/2;let step=0,next=.05;
+ function schedule(until){
+  while(next<until){
+   const i=step%16,bar=Math.floor(step/16),c=chords[bar%4],t=next;
+   if(i===0){
+    const g=env(t,.04,1.2,e*17,F('lowpass',1100,pump));g.connect(rev);
+    c.slice(1).forEach(n=>[-11,11].forEach(d=>osc(t,'sawtooth',hz(n),e*17,g,d)));
+   }
+   if(i%2===0){const g=env(t,.13,.02,e*1.8,F('lowpass',320,pump));osc(t,'sawtooth',hz(c[0]),e*2,g);osc(t,'sine',hz(c[0]),e*2,g)}
+   if(bar>=2){const n=c[1+[0,2,1,3,2,1,3,0][i%8]]+12,g=env(t,.028,.01,e*.9,F('lowpass',2400,music));g.connect(echo);osc(t,'square',hz(n),e,g)}
+   if(i%8===0||i===11){
+    const k=env(t,.42,.005,.35,music),o=ac.createOscillator();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);o.connect(k);o.start(t);o.stop(t+.4);
+    pump.gain.setValueAtTime(.55,t);pump.gain.linearRampToValueAtTime(1,t+.35);
+   }
+   if(i%8===4){const g=env(t,.14,.005,.28,F('bandpass',1500,music));g.connect(rev);burst(t,.3,g)}
+   if(i%2===1)burst(t,.05,env(t,.035,.003,.05,F('highpass',8000,music)));
+   for(let d=0;d<3;d++){const w=t+Math.random()*e;burst(w,.02,env(w,.02+Math.random()*.03,.002,.02,F('bandpass',2500+Math.random()*4000,rain)))}
+   if(step%128===48){const g=env(t,.5,.4,4,F('lowpass',160,rain));g.connect(rev);burst(t,3.9,g)}
+   next+=e;step++;
+  }
  }
+ return {master,rain,schedule};
 }
-const level=()=>vol.value/100*2.4;
+(()=>{
+const $=id=>document.getElementById(id),play=$('play'),vol=$('vol'),rb=$('rainbtn');
+let ac,fx,timer,on=false,chuva=true;
+const level=()=>vol.value/100*1.6;
+function tick(){fx.schedule(ac.currentTime+.6);timer=setTimeout(tick,100)}
 play.addEventListener('click',()=>{
- if(!ac)init();on=!on;stop();
- if(on){ac.resume();out.gain.value=level();next=ac.currentTime+.05;schedule();tick()}else ac.suspend();
- play.textContent=on?'❚❚':'▶';play.setAttribute('aria-label',on?'Pausar música':'Tocar música');
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();fx=lofiEngine(ac);fx.rain.gain.value=chuva?1:0}
+ on=!on;clearTimeout(timer);
+ if(on){ac.resume();fx.master.gain.value=level();tick()}else ac.suspend();
+ play.textContent=on?'❚❚':'▶';$('lofi').classList.toggle('playing',on);play.setAttribute('aria-label',on?'Pausar música':'Tocar música');
 });
-function tick(){timer=setTimeout(()=>{schedule();tick()},80)}
-function stop(){clearTimeout(timer)}
-vol.addEventListener('input',()=>{if(out)out.gain.value=level()});
+rb.addEventListener('click',()=>{chuva=!chuva;rb.setAttribute('aria-pressed',chuva);if(fx)fx.rain.gain.value=chuva?1:0});
+vol.addEventListener('input',()=>{if(fx)fx.master.gain.value=level()});
 })();
 </script><div id="bar" aria-hidden="true"></div>
 <script>
@@ -203,5 +238,27 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
  go(el.getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight);
 }));
 addEventListener('scroll',()=>{bar.style.transform=`scaleX(${max()>0?scrollY/max():0})`},{passive:true});
+})();
+</script><script>
+(()=>{
+const off=()=>document.documentElement.classList.contains('fx-off');
+const words=['investigando a causa raiz','acessando servidores por SSH','subindo instâncias EC2','documentando cada laboratório'],el=document.getElementById('type');
+let w=0,n=words[0].length,del=true;
+(function type(){
+ let wait=2000;
+ if(!off()){n+=del?-1:1;el.textContent=words[w].slice(0,n);wait=del?30:65;
+  if(!del&&n===words[w].length){del=true;wait=1800}else if(del&&n===0){del=false;w=(w+1)%words.length;wait=300}}
+ setTimeout(type,wait);
+})();
+document.querySelectorAll('.mission').forEach(m=>{
+ m.addEventListener('pointermove',e=>{if(off()||e.pointerType!=='mouse')return;const r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  m.style.setProperty('--mx',x*100+'%');m.style.setProperty('--my',y*100+'%');m.style.transform=`perspective(1000px) rotateX(${(.5-y)*4}deg) rotateY(${(x-.5)*4}deg)`});
+ m.addEventListener('pointerleave',()=>m.style.transform='');
+});
+const links=[...document.querySelectorAll('nav a[href^="#"]')];
+function here(){let cur;links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=links[links.length-1];
+ links.forEach(a=>a.classList.toggle('here',a===cur))}
+addEventListener('scroll',here,{passive:true});here();
 })();
 </script></body></html>
