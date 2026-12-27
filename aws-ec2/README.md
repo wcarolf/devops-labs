@@ -20,3 +20,7 @@ Laboratório prático de computação em nuvem: criação de uma instância Amaz
 
 O laboratório completo, incluindo WSL e Ubuntu Server no VirtualBox com OpenSSH, está documentado em:
 https://github.com/wcarolf/laboratorio-acesso-remoto-linux-aws
+
+## Depois do teste
+
+Desativei e excluí a instância EC2 depois de testar.
