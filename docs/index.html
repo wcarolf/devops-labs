@@ -189,7 +189,7 @@ try{setFx(localStorage.getItem('fx')==='off')}catch(e){}
 fx.addEventListener('click',()=>{const off=!document.documentElement.classList.contains('fx-off');setFx(off);try{localStorage.setItem('fx',off?'off':'on')}catch(e){}});
 </script><div id="lofi" role="group" aria-label="Música">
 <div class="row"><button type="button" id="play" aria-label="Tocar rádio">▶</button><span id="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
-<button type="button" class="st" data-st="lofi" aria-pressed="false">☀ Lofi</button><button type="button" class="st" data-st="synth" aria-pressed="false">🌙 Synth</button>
+<button type="button" class="st" data-st="lofi" aria-pressed="false">🌙 Lofi</button><button type="button" class="st" data-st="synth" aria-pressed="false">☀ Synth</button>
 <input type="range" id="vol" min="0" max="100" value="50" aria-label="Volume"></div>
 <small id="credit"></small></div>
 <script>
@@ -247,8 +247,8 @@ function lofiEngine(ac){
 }
 (()=>{
 const $=id=>document.getElementById(id),play=$('play'),vol=$('vol');
-const names={lofi:'lofi para estudar',synth:'synthwave para relaxar'};
-const byHour=()=>{const h=new Date().getHours();return h>=6&&h<18?'lofi':'synth'};
+const names={lofi:'lofi para relaxar',synth:'synthwave para animar'};
+const byHour=()=>{const h=new Date().getHours();return h>=6&&h<18?'synth':'lofi'};
 let st=byHour(),chosen=false,on=false,ac,fx,timer;
 const level=()=>vol.value/100*1.5;
 function tick(){fx.schedule(ac.currentTime+.6);timer=setTimeout(tick,100)}
