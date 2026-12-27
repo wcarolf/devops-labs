@@ -6,7 +6,7 @@
 <style>
 :root{--bg:#0a0b0d;--panel:#12151a;--line:#262b33;--text:#eceef0;--muted:#9aa3ad;--y:#fcee0a;--c:#3fe0e8}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif}
 h1,h2,h3,.btn,nav{font-family:'Chakra Petch',sans-serif}
 a{color:var(--c)} a:focus-visible{outline:2px solid var(--y);outline-offset:3px}
@@ -54,7 +54,8 @@ footer h2::after{display:none} footer .cta{justify-content:center} footer small{
 
 .hero>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
 .hero>:nth-child(2){animation-delay:.1s}.hero>:nth-child(3){animation-delay:.2s}.hero>:nth-child(4){animation-delay:.3s}.hero>:nth-child(5){animation-delay:.4s}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(64px) scale(.96);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .inv li.rv:nth-child(6n+2),.js .log li.rv:nth-child(2){transition-delay:.08s}.js .inv li.rv:nth-child(6n+3),.js .log li.rv:nth-child(3){transition-delay:.16s}.js .inv li.rv:nth-child(6n+4){transition-delay:.24s}.js .inv li.rv:nth-child(6n+5){transition-delay:.32s}.js .inv li.rv:nth-child(6n){transition-delay:.4s}
 .js .rv.on{opacity:1;transform:none}
 .btn{transition:transform .2s,box-shadow .2s,filter .2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
 .shot{overflow:hidden}.shot img{transition:transform .5s ease}.mission:hover img{transform:scale(1.05)}
@@ -78,6 +79,8 @@ html.fx-off #rain{display:none}
 #lofi input{width:80px;accent-color:var(--y)}
 @media(max-width:720px){#lofi span{display:none}}
 footer{padding-bottom:100px}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--y);transform-origin:0 0;transform:scaleX(0);z-index:10}
+html.fx-off #bar{display:none}
 </style></head><body>
 <nav aria-label="Principal"><div class="wrap"><strong>ACFM//</strong><a href="#sobre">Quem sou</a><a href="#missoes">Projetos</a><a href="#inventario">Habilidades</a><a href="#jornada">Estudos</a><a href="#contato">Contato</a><button type="button" id="fx">Desativar efeitos</button></div></nav>
 <header><canvas id="rain" aria-hidden="true"></canvas><div class="wrap hero">
@@ -123,7 +126,7 @@ setInterval(()=>{if(!document.documentElement.classList.contains('fx-off'))draw(
 
 if('IntersectionObserver' in window){
 const els=document.querySelectorAll('section>h2,section>.lead,.about,.mission,.inv li,.log li,footer .wrap');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -12% 0px'});
 els.forEach(el=>{el.classList.add('rv');io.observe(el)});
 document.documentElement.classList.add('js');
 }
@@ -175,5 +178,30 @@ play.addEventListener('click',()=>{
 function tick(){timer=setTimeout(()=>{schedule();tick()},80)}
 function stop(){clearTimeout(timer)}
 vol.addEventListener('input',()=>{if(out)out.gain.value=level()});
+})();
+</script><div id="bar" aria-hidden="true"></div>
+<script>
+(()=>{
+const root=document.documentElement,bar=document.getElementById('bar');
+const off=()=>root.classList.contains('fx-off'),max=()=>root.scrollHeight-innerHeight;
+let target=scrollY,pos=scrollY,run=false;
+function frame(){
+ pos+=(target-pos)*.09;
+ if(Math.abs(target-pos)<.6){pos=target;run=false}
+ scrollTo(0,pos);if(run)requestAnimationFrame(frame);
+}
+function go(y){if(!run)pos=scrollY;target=Math.max(0,Math.min(y,max()));if(!run){run=true;requestAnimationFrame(frame)}}
+addEventListener('wheel',e=>{
+ if(off()||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.querySelector('dialog[open]'))return;
+ e.preventDefault();go((run?target:scrollY)+e.deltaY*(e.deltaMode===1?40:1));
+},{passive:false});
+const stop=()=>{run=false};
+addEventListener('keydown',stop);addEventListener('pointerdown',stop);addEventListener('touchstart',stop,{passive:true});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+ const el=document.querySelector(a.getAttribute('href'));if(!el||off())return;
+ e.preventDefault();history.pushState(null,'',a.getAttribute('href'));
+ go(el.getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight);
+}));
+addEventListener('scroll',()=>{bar.style.transform=`scaleX(${max()>0?scrollY/max():0})`},{passive:true});
 })();
 </script></body></html>
