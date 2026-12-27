@@ -33,7 +33,7 @@ Laboratório completo: https://github.com/wcarolf/laboratorio-acesso-remoto-linu
 
 ### Manipulando arquivos — listagem e curingas (dezembro de 2026)
 
-- `ls | more` — listagem paginada quando não há barra de rolagem; sai com `q` ou Ctrl+C, avança com espaço
+- `ls | more` — para quando o terminal não tem barra de rolagem: a listagem é exibida por páginas; para sair, Ctrl+C (ou `q`), e avança com espaço
 - Ctrl+L — limpa o terminal
 - Tab — completa nome de arquivo; Tab duas vezes mostra todas as opções
 - `ls p*` — o asterisco é curinga: lista tudo que começa com a letra indicada, incluindo o conteúdo dos diretórios que casam com o padrão
