@@ -212,7 +212,7 @@ function lofiEngine(ac){
  }
  function env(t,peak,att,len,to){const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(to);return g}
  function osc(t,type,f,len,to,det){const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=det||0;o.connect(to);o.start(t);o.stop(t+len+.05)}
- function burst(t,len,to){const s=ac.createBufferSource();s.buffer=noise;s.connect(to);s.start(t,Math.random());s.stop(t+len+.05)}
+ function burst(t,len,to){const s=ac.createBufferSource();s.buffer=noise;s.loop=true;s.connect(to);s.start(t,Math.random());s.stop(t+len+.05)}
  function kick(t,v){const k=env(t,v,.004,.32,music),o=ac.createOscillator();o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(44,t+.16);o.connect(k);o.start(t);o.stop(t+.36)}
  // piano elétrico: seno + harmônico curto
  function keys(t,n,v,len){const g=env(t,v,.012,len,music);g.connect(rev);osc(t,'sine',hz(n),len,g,Math.random()*12-6);osc(t,'triangle',hz(n),len,G(.35,g),7);osc(t,'sine',hz(n)*4,.12,env(t,v*.12,.004,.12,music))}
@@ -246,15 +246,25 @@ function lofiEngine(ac){
   // estalos de vinil, bem discretos
   if(Math.random()<.18){const u=t+Math.random()*e;burst(u,.006,env(u,.008+Math.random()*.012,.001,.006,F('bandpass',3000,bus)))}
  }
+ // refrão composto: [passo, nota, duração], 8 compassos
+ const RIFF=[[[0,76,6],[6,74,2],[8,72,4],[12,69,4]],[[0,72,6],[6,69,2],[8,65,8]],[[0,67,4],[4,72,4],[8,76,6],[14,74,2]],[[0,74,8],[8,71,4],[12,67,4]],
+  [[0,76,6],[6,79,2],[8,81,8]],[[0,77,6],[6,76,2],[8,72,8]],[[0,74,4],[4,77,4],[8,81,6],[14,79,2]],[[0,80,8],[8,76,4],[12,71,4]]];
+ function supersaw(t,n,v,att,len,cut,to){const f=F('lowpass',cut,to),g=env(t,v,att,len,f);g.connect(rev);[-18,-7,7,18].forEach(d=>osc(t,'sawtooth',hz(n),len,g,d));return f}
  function synth(i,bar,t,e){
-  const c=S[bar%8];
-  if(i===0){const g=env(t,.032,.5,e*17,F('lowpass',1500,pump));g.connect(rev);c.slice(1).forEach(n=>[-13,13].forEach(d=>osc(t,'sawtooth',hz(n),e*17,g,d)))}
-  if(i%2===0){const f=F('lowpass',900,pump);f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(180,t+e*1.7);const g=env(t,.15,.008,e*1.9,f);osc(t,'sawtooth',hz(c[0]-(i%4?0:12)),e*2,g);osc(t,'square',hz(c[0]-12),e*2,G(.4,g))}
-  if(bar>=2){const n=c[1+[0,1,2,1][i%4]]+(i%8<4?12:24),g=env(t,.024,.006,e*.9,F('lowpass',3200,pump));g.connect(echo);osc(t,'sawtooth',hz(n),e,g,5)}
-  if(i%4===0){kick(t,.46);pump.gain.setValueAtTime(.5,t);pump.gain.linearRampToValueAtTime(1,t+.28)}
-  if(i===4||i===12){const g=env(t,.2,.004,.3,F('bandpass',1400,music));g.connect(rev);burst(t,.3,g)}
-  if(i%4===2)burst(t,.09,env(t,.05,.004,.09,F('highpass',8000,music)));
-  if(bar>=4&&(i===0||i===6||i===10)){const g=env(t,.045,.04,e*(i?3.5:5.5),F('lowpass',2600,music));g.connect(echo);g.connect(rev);const n=c[1+[2,1,0][i===0?0:i===6?1:2]]+12;osc(t,'square',hz(n),e*5,g,-6);osc(t,'sawtooth',hz(n),e*5,g,6)}
+  const c=S[bar%8],part=Math.floor(bar/8)%4; // 0 intro, 1 tema, 2 refrão, 3 respiro
+  const beat=part===1||part===2||(part===0&&bar%8>=4),fill=bar%8===7;
+  if(i===0){const f=supersaw(t,c[1],.02,.35,e*17,600,pump);f.frequency.linearRampToValueAtTime(part===0?1400:2400,t+e*16);c.slice(2).forEach(n=>supersaw(t,n,.02,.35,e*17,1800,pump))}
+  if(!(part===0&&bar<2)&&(part===3?i===0:i%2===0)){const len=part===3?e*15:e*1.8,f=F('lowpass',1100,pump);f.frequency.setValueAtTime(1100,t);f.frequency.exponentialRampToValueAtTime(160,t+len);const g=env(t,.15,.006,len,f);osc(t,'sawtooth',hz(c[0]-(i%4===2?0:12)),len,g);osc(t,'square',hz(c[0]-12),len,G(.45,g),4)}
+  if(part!==2||i%2===0){const n=c[1+[0,1,2,1][i%4]]+(i%8<4?12:24),g=env(t,part===2?.012:.022,.004,e*.85,F('lowpass',part===3?1600:3600,pump));g.connect(echo);osc(t,'sawtooth',hz(n),e,g,6)}
+  if(beat){
+   if(i%4===0){kick(t,.5);pump.gain.setValueAtTime(.45,t);pump.gain.linearRampToValueAtTime(1,t+.27)}
+   if(i===4||i===12){const g=env(t,.22,.003,.32,F('bandpass',1300,music));g.connect(rev);burst(t,.32,g);osc(t,'triangle',190,.14,env(t,.14,.002,.14,music))}
+   if(i%2===0||part===2)burst(t,.09,env(t,i%4===2?.055:.018,.003,i%4===2?.09:.03,F('highpass',8500,music)));
+   if(fill&&i>=10&&i%2===0){const o=ac.createOscillator(),f=220-(i-10)*22;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+.22);const g=env(t,.2,.003,.26,music);g.connect(rev);o.connect(g);o.start(t);o.stop(t+.3)}
+  }
+  if(part===2)RIFF[bar%8].forEach(([p,n,d])=>{if(p!==i)return;const len=e*d+.12,g=env(t,.035,.025,len,F('lowpass',3400,music));g.connect(echo);g.connect(rev);[-9,9].forEach(x=>{const o=ac.createOscillator();o.type='sawtooth';o.detune.value=x;o.frequency.setValueAtTime(hz(n-2),t);o.frequency.exponentialRampToValueAtTime(hz(n),t+.06);o.connect(g);o.start(t);o.stop(t+len+.05)})});
+  // subida antes do refrão
+  if(part===1&&fill&&i===0){const f=F('bandpass',400,music);f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(6000,t+e*16);const g=env(t,.07,e*15,e*16.2,f);burst(t,e*16,g)}
  }
  function schedule(until){
   const e=60/(style==='lofi'?74:92)/4;
