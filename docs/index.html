@@ -105,7 +105,7 @@ html.fx-off .mission::after{display:none}
 .folder .mission{border-radius:16px;overflow:hidden;background:rgba(160,220,255,.05);border-color:rgba(160,230,255,.22)}
 .clock{margin-top:16px;font:.85rem 'JetBrains Mono',monospace;color:var(--muted)}
 html.fx-off .panel,html.fx-off .sign{transition:none}
-#lofi{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:10px} #lofi .hint{font:.72rem 'JetBrains Mono',monospace;color:var(--muted);background:rgba(10,11,13,.85);border:1px solid var(--line);padding:6px 10px;border-radius:999px;max-width:220px;text-align:right}
+#lofi{position:fixed;right:16px;bottom:16px;z-index:6} #lofi .hint{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:230px;font:.72rem 'JetBrains Mono',monospace;color:var(--muted);background:rgba(10,11,13,.92);border:1px solid var(--line);padding:8px 12px;border-radius:12px;text-align:center;opacity:0;visibility:hidden;transform:translateY(4px);transition:.25s;pointer-events:none} #lofi:hover .hint,#lofi:focus-within .hint{opacity:1;visibility:visible;transform:none}
 #lofi button{cursor:pointer}#lofi button:focus-visible,#lofi input:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 #fab{width:52px;height:52px;border-radius:50%;border:1px solid rgba(160,230,255,.45);background:linear-gradient(180deg,rgba(190,240,255,.25),rgba(120,200,255,.08) 50%,rgba(180,120,255,.18));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 24px rgba(63,224,232,.3);display:flex;align-items:center;justify-content:center;transition:transform .3s,box-shadow .3s}
 #lofi.open #fab{transform:scale(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 30px rgba(63,224,232,.55)}
@@ -198,7 +198,7 @@ fx.addEventListener('click',()=>{const off=!document.documentElement.classList.c
 </script><div id="lofi" role="group" aria-label="Rádio synthwave">
 <div class="pop" id="pop"><b class="title">synthwave</b>
 <div class="row"><button type="button" id="play" aria-label="Tocar música">▶</button><input type="range" id="vol" min="0" max="100" value="20" aria-label="Volume"><output id="pct">20%</output></div></div>
-<span class="hint">A música é só um detalhe meu, só ativa se você quiser.</span><button type="button" id="fab" aria-label="Abrir o rádio" aria-expanded="false" aria-controls="pop"><span id="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button></div>
+<span class="hint">A música é só um detalhe meu — ela só toca se você quiser.</span><button type="button" id="fab" aria-label="Abrir o rádio" aria-expanded="false" aria-controls="pop"><span id="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button></div>
 <script>
 function lofiEngine(ac){
  const sr=ac.sampleRate,hz=n=>440*2**((n-69)/12);
