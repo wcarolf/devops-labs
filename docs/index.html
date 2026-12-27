@@ -204,7 +204,9 @@ function lofiEngine(ac){
  function setStyle(name,t){
   if(bus){const old=bus;old.gain.setTargetAtTime(0,t,.08);setTimeout(()=>old.disconnect(),1500)}
   style=name;step=0;next=t+.1;
-  bus=G(1,master);music=F('lowpass',name==='lofi'?3200:7000,bus);pump=G(1,music);
+  bus=G(1,master);let out=bus;
+  if(name==='lofi'){const sh=ac.createWaveShaper(),k=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;k[i]=Math.tanh(1.6*x)/1.6}sh.curve=k;sh.connect(bus);out=F('highpass',45,sh)}
+  music=F('lowpass',name==='lofi'?3600:7000,out);pump=G(1,music);
   rev=ac.createConvolver();rev.buffer=ir;rev.connect(G(name==='lofi'?.3:.55,bus));
   echo=ac.createDelay(1);const fb=ac.createGain();echo.delayTime.value=60/(name==='lofi'?74:92)*.75;fb.gain.value=.35;echo.connect(F('lowpass',2000,fb));fb.connect(echo);echo.connect(G(.5,bus));
  }
@@ -216,14 +218,33 @@ function lofiEngine(ac){
  function keys(t,n,v,len){const g=env(t,v,.012,len,music);g.connect(rev);osc(t,'sine',hz(n),len,g,Math.random()*12-6);osc(t,'triangle',hz(n),len,G(.35,g),7);osc(t,'sine',hz(n)*4,.12,env(t,v*.12,.004,.12,music))}
  const L=[[50,53,57,60,64],[43,53,57,59,64],[48,52,55,59,62],[45,52,55,60,64],[53,57,60,64,67],[52,55,59,62,66],[50,53,57,60,64],[43,53,56,59,63]];
  const S=[[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62],[45,57,60,64],[41,57,60,65],[38,57,62,65],[40,56,59,64]];
+ // Rhodes por FM, com oscilação de fita
+ function rhodes(t,n,v,len){
+  const g=env(t,v,.008,len,pump),f=hz(n),o=ac.createOscillator(),m=ac.createOscillator(),mg=ac.createGain();
+  o.frequency.value=f;m.frequency.value=f;mg.gain.setValueAtTime(f*1.1,t);mg.gain.exponentialRampToValueAtTime(f*.08,t+len*.6);
+  m.connect(mg);mg.connect(o.frequency);
+  const w=ac.createOscillator(),wg=ac.createGain();w.frequency.value=.7;wg.gain.value=7;w.connect(wg);wg.connect(o.detune);
+  o.connect(g);g.connect(rev);[o,m,w].forEach(x=>{x.start(t);x.stop(t+len+.05)});
+ }
+ // melodia composta: [passo, nota, duração em passos], 8 compassos
+ const HOOK=[[[2,76,3],[6,74,2],[8,72,6]],[[4,71,3],[8,69,6]],[[2,71,2],[4,72,2],[6,76,6]],[[8,72,3],[12,69,4]],
+  [[2,77,3],[6,76,2],[8,72,6]],[[4,74,3],[8,71,6]],[[2,69,2],[4,72,2],[6,76,4],[12,74,3]],[[4,71,4],[10,68,5]]];
  function lofi(i,bar,t,e){
-  const c=L[bar%8];
-  if(i===0||i===10)c.slice(1).forEach((n,k)=>keys(t+k*(i?.012:.028),n,i?.045:.075,e*(i?5:9)));
-  if(i===0||i===7||i===10){const g=env(t,.2,.02,e*(i?2.5:6),music);osc(t,'sine',hz(c[0]-12),e*6,g)}
-  if(i===0||i===7||(i===10&&bar%2))kick(t,.42);
-  if(i===4||i===12){const g=env(t,.13,.004,.2,F('bandpass',1700,music));g.connect(rev);burst(t,.2,g);osc(t,'triangle',185,.08,env(t,.09,.003,.08,music))}
-  if(i%2===0)burst(t,.05,env(t,i%4?.022:.04,.004,.05,F('highpass',7500,music)));
-  if(bar>=2&&[2,6,9,14].includes(i)&&Math.random()<.45){const n=c[1+Math.floor(Math.random()*4)]+12;const g=env(t,.05,.02,e*4,music);g.connect(echo);g.connect(rev);osc(t,'sine',hz(n),e*4,g)}
+  const c=L[bar%8],part=Math.floor(bar/8)%4; // 0 intro, 1 tema, 2 tema com enfeite, 3 respiro
+  const h=()=>(Math.random()-.5)*.012,drums=!(part===0&&bar%8<4)&&part!==3,fill=bar%8===7;
+  if(i===0)c.slice(1).forEach((n,k)=>rhodes(t+k*.022+h(),n,.06,e*13));
+  if(i===10&&part!==3)c.slice(2).forEach((n,k)=>rhodes(t+k*.012+h(),n,.03,e*5));
+  if(!(part===0&&bar<4)&&(i===0||i===7||i===10||(i===14&&bar%2))){const n=c[0]-12+(i===14?7:0),g=env(t,.22,.025,e*(i?2.4:6),music);osc(t,'sine',hz(n),e*6,g);osc(t,'triangle',hz(n),e*6,G(.18,g))}
+  if(drums){
+   if(i===0||i===10||(i===7&&bar%2)){kick(t,.46);pump.gain.setValueAtTime(.62,t);pump.gain.linearRampToValueAtTime(1,t+.3)}
+   if(i===4||i===12){const d=t+.022,g=env(d,.15,.003,.22,F('bandpass',1500,music));g.connect(rev);burst(d,.22,g);osc(d,'triangle',180,.09,env(d,.11,.002,.09,music))}
+   if(i%2===0||(fill&&i>11))burst(t+h(),.05,env(t,(i%4?.018:.036)*(.7+Math.random()*.5),.003,.045,F('highpass',7800,music)));
+   if(fill&&i===15)kick(t,.3);
+  }
+  if(part===1||part===2)HOOK[bar%8].forEach(([p,n,d])=>{if(p!==i)return;const u=t+.015+h(),g=env(u,.075,.025,e*d+.25,F('lowpass',2200,music));g.connect(echo);g.connect(rev);osc(u,'sine',hz(n),e*d+.3,g,-5);osc(u,'triangle',hz(n),e*d+.3,G(.25,g),6);if(part===2&&i===2)rhodes(u+e,n+12,.02,e*3)});
+  if(part===3&&i%4===2&&Math.random()<.4)rhodes(t,c[1+Math.floor(Math.random()*4)]+12,.035,e*5);
+  // estalos de vinil, bem discretos
+  if(Math.random()<.18){const u=t+Math.random()*e;burst(u,.006,env(u,.008+Math.random()*.012,.001,.006,F('bandpass',3000,bus)))}
  }
  function synth(i,bar,t,e){
   const c=S[bar%8];
