@@ -2,7 +2,11 @@
 
 Hands-on labs from my Cloud & DevOps journey — Linux, Python, Docker, Kubernetes and CI/CD.
 
-Laboratórios práticos da minha jornada em Cloud e DevOps, documentando o que estudo, pratico e aprendo no caminho para atuar como Analista Cloud/DevOps Júnior.
+Laboratórios práticos da minha jornada em Cloud e DevOps, documentando o que estudo, pratico e aprendo no caminho para atuar em Cloud e DevOps.
+
+**Busco estágio ou vaga júnior em Infraestrutura, Cloud e DevOps.**
+
+Site do portfólio: https://wcarolf.github.io/devops-labs/
 
 ## Sobre mim
 
@@ -22,13 +26,11 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 
 ## Estrutura do repositório
 
-- `linux-fundamentals/` — comandos, administração de usuários, permissões, SSH e troubleshooting
-- `python-fundamentals/` — fundamentos, automação e scripts
-- `docker-fundamentals/` — containers, imagens e volumes
-- `cicd-gitlab/` — pipelines de integração e entrega contínua
-- `kubernetes-fundamentals/` — pods, deployments e serviços
+- [`linux-fundamentals/`](linux-fundamentals/) — notas do módulo de Linux (em andamento)
+- [`aws-ec2/`](aws-ec2/) — instância Ubuntu na AWS acessada via SSH
+- [`docs/`](docs/) — site do portfólio
 
-## Laboratórios anteriores
+## Laboratório completo
 
 - [Acesso remoto Linux e AWS](https://github.com/wcarolf/laboratorio-acesso-remoto-linux-aws) — WSL, Ubuntu Server no VirtualBox, OpenSSH e instância EC2 acessada via SSH
 
