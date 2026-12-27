@@ -73,12 +73,6 @@ html.fx-off{scroll-behavior:auto}
 html.fx-off *,html.fx-off *::before,html.fx-off *::after{animation:none!important;transition:none!important}
 html.fx-off .rv{opacity:1!important;transform:none!important}
 html.fx-off #rain{display:none}
-#lofi{position:fixed;right:14px;bottom:14px;z-index:6;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;font:.75rem 'JetBrains Mono',monospace;color:var(--muted)}
-#lofi button{background:var(--y);color:#000;border:0;width:34px;height:34px;cursor:pointer;font-size:.9rem}
-#lofi button:focus-visible,#lofi input:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-#lofi input{width:80px;accent-color:var(--y)}
-@media(max-width:720px){#lofi span:not(#eq){display:none}}
-footer{padding-bottom:100px}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--y);transform-origin:0 0;transform:scaleX(0);z-index:10}
 html.fx-off #bar{display:none}
 .type{font:.95rem 'JetBrains Mono',monospace;color:var(--c);margin-bottom:12px;min-height:1.6em}
@@ -90,20 +84,8 @@ nav a.here{color:var(--y);text-shadow:0 0 10px var(--y)}
 .mission:hover{box-shadow:0 14px 40px rgba(63,224,232,.16)}
 .mission::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(252,238,10,.10),transparent 60%)}
 .mission:hover::after{opacity:1}
-#eq{display:flex;align-items:flex-end;gap:2px;height:18px}
-#eq b{width:3px;height:4px;background:var(--c)}
-#lofi.playing #eq b{animation:eq .7s ease-in-out infinite alternate}
-#eq b:nth-child(2){animation-delay:-.4s!important}#eq b:nth-child(3){animation-delay:-.2s!important}#eq b:nth-child(4){animation-delay:-.55s!important}
-@keyframes eq{to{height:18px}}
 html.fx-off .mission{transform:none!important}
 html.fx-off .mission::after{display:none}
-#lofi{display:block;width:min(344px,calc(100vw - 28px));padding:10px}
-#lofi .row{display:flex;align-items:center;gap:6px}
-#lofi .st{width:auto;padding:0 8px;background:transparent;color:var(--muted);border:1px solid var(--line);font:.72rem 'JetBrains Mono',monospace}
-#lofi .st[aria-pressed="true"]{border-color:var(--y);color:var(--y)}
-#lofi input{width:100%;min-width:40px}
-#lofi small{display:block;margin-top:6px;font-size:.68rem}
-footer{padding-bottom:150px}
 .folder{margin-bottom:16px}
 .tab{width:100%;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;color:var(--text);padding:16px 20px;border-radius:16px;border:1px solid rgba(160,230,255,.35);
  background:linear-gradient(180deg,rgba(190,240,255,.20),rgba(120,200,255,.07) 48%,rgba(63,224,232,.03) 52%,rgba(180,120,255,.12));
@@ -122,6 +104,28 @@ footer{padding-bottom:150px}
 .folder .mission{border-radius:16px;overflow:hidden;background:rgba(160,220,255,.05);border-color:rgba(160,230,255,.22)}
 .clock{margin-top:16px;font:.85rem 'JetBrains Mono',monospace;color:var(--muted)}
 html.fx-off .panel,html.fx-off .sign{transition:none}
+#lofi{position:fixed;right:16px;bottom:16px;z-index:6}
+#lofi button{cursor:pointer}#lofi button:focus-visible,#lofi input:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+#fab{width:52px;height:52px;border-radius:50%;border:1px solid rgba(160,230,255,.45);background:linear-gradient(180deg,rgba(190,240,255,.25),rgba(120,200,255,.08) 50%,rgba(180,120,255,.18));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 24px rgba(63,224,232,.3);display:flex;align-items:center;justify-content:center;transition:transform .3s,box-shadow .3s}
+#lofi.open #fab{transform:scale(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 30px rgba(63,224,232,.55)}
+.pop{position:absolute;right:0;bottom:100%;margin-bottom:10px;width:min(270px,calc(100vw - 32px));padding:14px 16px;border-radius:16px;border:1px solid rgba(160,230,255,.35);background:rgba(16,22,30,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(12px) scale(.94);transform-origin:100% 100%;transition:opacity .35s,transform .35s cubic-bezier(.2,.9,.2,1),visibility .35s}
+.pop::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
+#lofi.open .pop{opacity:1;visibility:visible;transform:none}
+.pop .title{display:block;font:700 .8rem 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--c);margin-bottom:10px}
+.pop .row{display:flex;align-items:center;gap:12px}
+#play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--y);color:#000}
+#vol{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--v,50%),#2a313b var(--v,50%))}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--c);transition:transform .2s}
+#vol:hover::-webkit-slider-thumb,#vol:active::-webkit-slider-thumb{transform:scale(1.3)}
+#vol::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--c)}
+#pct{width:4ch;text-align:right;font:.72rem 'JetBrains Mono',monospace;color:var(--muted)}
+#eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+#eq b{width:3px;height:6px;background:var(--c);border-radius:2px}
+#lofi.playing #eq b{animation:eq .6s ease-in-out infinite alternate}
+#eq b:nth-child(2){height:12px;animation-delay:-.4s!important}#eq b:nth-child(3){height:9px;animation-delay:-.2s!important}#eq b:nth-child(4){animation-delay:-.5s!important}
+@keyframes eq{from{height:4px}to{height:18px}}
+html.fx-off .pop,html.fx-off #fab{transition:none}
+footer{padding-bottom:110px}
 </style></head><body>
 <nav aria-label="Principal"><div class="wrap"><strong>ACFM//</strong><a href="#sobre">Quem sou</a><a href="#missoes">Projetos</a><a href="#inventario">Habilidades</a><a href="#jornada">Estudos</a><a href="#contato">Contato</a><button type="button" id="fx">Desativar efeitos</button></div></nav>
 <header><canvas id="rain" aria-hidden="true"></canvas><div class="wrap hero">
@@ -187,11 +191,10 @@ const fx=document.getElementById('fx');
 function setFx(off){document.documentElement.classList.toggle('fx-off',off);fx.textContent=off?'Ativar efeitos':'Desativar efeitos'}
 try{setFx(localStorage.getItem('fx')==='off')}catch(e){}
 fx.addEventListener('click',()=>{const off=!document.documentElement.classList.contains('fx-off');setFx(off);try{localStorage.setItem('fx',off?'off':'on')}catch(e){}});
-</script><div id="lofi" role="group" aria-label="Música">
-<div class="row"><button type="button" id="play" aria-label="Tocar rádio">▶</button><span id="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
-<button type="button" class="st" data-st="lofi" aria-pressed="false">🌙 Lofi</button><button type="button" class="st" data-st="synth" aria-pressed="false">☀ Synth</button>
-<input type="range" id="vol" min="0" max="100" value="50" aria-label="Volume"></div>
-<small id="credit"></small></div>
+</script><div id="lofi" role="group" aria-label="Rádio synthwave">
+<div class="pop" id="pop"><b class="title">synthwave</b>
+<div class="row"><button type="button" id="play" aria-label="Tocar música">▶</button><input type="range" id="vol" min="0" max="100" value="50" aria-label="Volume"><output id="pct">50%</output></div></div>
+<button type="button" id="fab" aria-label="Abrir o rádio" aria-expanded="false" aria-controls="pop"><span id="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button></div>
 <script>
 function lofiEngine(ac){
  const sr=ac.sampleRate,hz=n=>440*2**((n-69)/12);
@@ -278,26 +281,29 @@ function lofiEngine(ac){
  return {master,setStyle,schedule};
 }
 (()=>{
-const $=id=>document.getElementById(id),play=$('play'),vol=$('vol');
-const names={lofi:'lofi para relaxar',synth:'synthwave para animar'};
-const byHour=()=>{const h=+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'America/Sao_Paulo'}).slice(0,2);return h>=6&&h<18?'synth':'lofi'};
-let st=byHour(),chosen=false,on=false,ac,fx,timer;
+const $=id=>document.getElementById(id),box=$('lofi'),play=$('play'),vol=$('vol'),fab=$('fab');
+let on=false,ac,fx,timer,away;
 const level=()=>vol.value/100*1.5;
 function tick(){fx.schedule(ac.currentTime+.6);timer=setTimeout(tick,100)}
-function paint(){
- document.querySelectorAll('#lofi .st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===st));
- play.textContent=on?'❚❚':'▶';play.setAttribute('aria-label',on?'Pausar música':'Tocar música');$('lofi').classList.toggle('playing',on);
- $('credit').textContent=names[st];
-}
-function run(){
- if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();fx=lofiEngine(ac);fx.setStyle(st,ac.currentTime)}
- clearTimeout(timer);
- if(on){ac.resume();fx.master.gain.value=level();tick()}else ac.suspend();
-}
-play.addEventListener('click',()=>{on=!on;run();paint()});
-document.querySelectorAll('#lofi .st').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.st;chosen=true;if(fx&&n!==st)fx.setStyle(n,ac.currentTime);st=n;on=true;run();paint()}));
-vol.addEventListener('input',()=>{if(fx)fx.master.gain.value=level()});
-setInterval(()=>{const n=byHour();if(!chosen&&n!==st){st=n;if(fx)fx.setStyle(n,ac.currentTime);paint()}},30000);
+// volume sobe e desce em rampa, sem estalos
+function ramp(v,t){const g=fx.master.gain;g.cancelScheduledValues(ac.currentTime);g.setTargetAtTime(v,ac.currentTime,t)}
+play.addEventListener('click',()=>{
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();fx=lofiEngine(ac);fx.master.gain.value=0;fx.setStyle('synth',ac.currentTime)}
+ on=!on;clearTimeout(timer);clearTimeout(away);
+ if(on){ac.resume();ramp(level(),.25);tick()}else{ramp(0,.08);away=setTimeout(()=>ac.suspend(),350)}
+ play.textContent=on?'❚❚':'▶';play.setAttribute('aria-label',on?'Pausar música':'Tocar música');box.classList.toggle('playing',on);
+});
+function paint(){$('pct').textContent=vol.value+'%';vol.style.setProperty('--v',vol.value+'%')}
+vol.addEventListener('input',()=>{paint();if(fx&&on)ramp(level(),.06)});
+const open=v=>{box.classList.toggle('open',v);fab.setAttribute('aria-expanded',v)};
+let leave;
+box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(leave);open(true)}});
+box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')leave=setTimeout(()=>{if(box.contains(document.activeElement))document.activeElement.blur();open(false)},350)});
+fab.addEventListener('click',e=>open(e.pointerType==='mouse'?true:!box.classList.contains('open')));
+fab.addEventListener('focus',()=>{if(fab.matches(':focus-visible'))open(true)});
+box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)&&!box.matches(':hover'))open(false)});
+addEventListener('pointerdown',e=>{if(!box.contains(e.target))open(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 paint();
 })();
 </script><div id="bar" aria-hidden="true"></div>
