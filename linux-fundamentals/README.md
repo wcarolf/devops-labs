@@ -54,3 +54,8 @@ Laboratório completo: https://github.com/wcarolf/laboratorio-acesso-remoto-linu
 - Navegação com `cd`, `pwd`, `cd ~` e criação de arquivo com `touch arquivo1.txt`: [touch](https://wcarolf.github.io/devops-labs/)
 
 _Atualizado conforme avanço nas aulas._
+
+## Caminho relativo e absoluto
+
+- `cd home`: procura `home` dentro da pasta atual (relativo). Em `/etc`, deu erro.
+- `cd /home`: começa na raiz `/` (absoluto) e funciona de qualquer pasta.
