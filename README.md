@@ -18,9 +18,9 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 | --- | --- |
 | Linux Fundamentals | Em andamento |
 | Python Fundamentals | Em andamento (POO) |
-| Docker Fundamentals | A iniciar |
-| CI/CD com GitLab | A iniciar |
-| Kubernetes Fundamentals | A iniciar |
+| Docker Fundamentals | Em andamento |
+| CI/CD com GitLab | Em andamento |
+| Kubernetes Fundamentals | Em andamento |
 | GitHub Certification | A iniciar |
 | DevOps Fundamentals | A iniciar |
 
