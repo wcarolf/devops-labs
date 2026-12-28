@@ -150,13 +150,14 @@ footer{padding-bottom:110px}
 .see{font-size:.82rem;color:var(--y)}
 .inner .mission .see{display:block!important}
 #pm{width:min(760px,92vw);max-height:88vh;padding:0;border:1px solid var(--y);border-radius:18px;background:#0e1116;color:var(--text);overflow:auto}
-#pm[open]{animation:pop .3s ease}@keyframes pop{from{opacity:0;transform:scale(.92)}}
+#pm{transform-origin:0 0}#pm::backdrop{opacity:0;transition:opacity .35s ease}#pm.in::backdrop{opacity:1}
+.tools{font:.68rem/1.5 'JetBrains Mono',monospace;color:var(--c)}
 #pm::backdrop{background:rgba(3,4,8,.78);backdrop-filter:blur(7px)}
 #pm .mission{display:block;margin:0;border:0;transform:none!important;opacity:1!important}
 #pm .shot{display:block;width:100%;background:#000}#pm .shot img{width:100%;height:auto;max-height:300px;min-height:0;object-fit:contain;background:#000}
 #pm .see{display:none}
 #pmx{position:sticky;top:10px;float:right;margin:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--y);background:#000c;color:var(--y);font-size:1.2rem;cursor:pointer}
-html.fx-off #pm[open]{animation:none}
+html.fx-off #pm::backdrop{transition:none}
 @media(max-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.grid .tab{padding:12px 10px}.grid .nm{font-size:.8rem;letter-spacing:.03em}.grid .qt{font-size:.66rem}.grid .folder.open .nm{margin-right:auto}.grid .inner{grid-template-columns:1fr}}
 </style></head><body>
 <nav aria-label="Principal"><div class="wrap"><strong>ACFM//</strong><a href="#missoes">Projetos</a><a href="#sobre">Quem sou</a><a href="#inventario">Habilidades</a><a href="#jornada">Estudos</a><a href="#contato">Contato</a><button type="button" id="fx">Desativar efeitos</button></div></nav>
@@ -169,7 +170,7 @@ html.fx-off #pm[open]{animation:none}
 <p class="clock" id="hello"></p>
 <div class="cta"><a class="btn fill" href="#missoes">Ver projetos</a><a class="btn" href="https://www.linkedin.com/in/anacarolinyfmachado/">LinkedIn</a></div></div></header>
 <main class="wrap">
-<section id="missoes"><h2>Projetos</h2><p class="lead">Clique em um projeto para ver os detalhes.</p><div class="grid"><div class="folder open"><button type="button" class="tab" id="t1" aria-expanded="true" aria-controls="f1"><span class="ico" aria-hidden="true"></span><span class="nm">Linux</span><span class="qt">3 projetos</span><span class="sign" aria-hidden="true">+</span></button>
+<section id="missoes"><h2>Projetos</h2><p class="lead">Clique em um projeto para ver os detalhes.</p><div class="grid"><div class="folder open"><button type="button" class="tab" id="t1" aria-expanded="true" aria-controls="f1"><span class="ico" aria-hidden="true"></span><span class="nm">Linux</span><span class="qt">3 projetos</span><span class="tools">WSL · Ubuntu · SSH · PuTTY</span><span class="sign" aria-hidden="true">+</span></button>
 <div class="panel" id="f1" role="region" aria-labelledby="t1"><div class="inner"><article class="mission"><button type="button" class="shot zoom" aria-label="Ampliar: PowerShell instalando o WSL"><img src="img/foto1.webp" data-full="img/foto1.webp" alt="PowerShell instalando o WSL" width="1084" height="666" loading="lazy" decoding="async"></button><div class="body">
 <p class="kicker">Projeto 01 · concluído em dezembro de 2026</p><h3>Ubuntu dentro do Windows (WSL)</h3>
 <dl><dt>Desafio</dt><dd>O instalador do kernel dizia que o WSL não estava presente.</dd><dt>Como fiz</dt><dd>Habilitei o WSL e a Plataforma de Máquina Virtual com <code>dism.exe</code> e rodei <code>wsl --install</code>.</dd></dl><ul class="tags"><li>WSL</li><li>PowerShell</li><li>Windows 11</li></ul>
@@ -180,12 +181,12 @@ html.fx-off #pm[open]{animation:none}
 <p class="kicker">Projeto 03 · em andamento · dezembro de 2026</p><h3>Manipulando arquivos no Linux</h3>
 <dl><dt>Desafio</dt><dd>Navegar e filtrar arquivos no terminal sem depender de interface gráfica.</dd><dt>Como fiz</dt><dd><code>ls | more</code> para quando o terminal não tem barra de rolagem, sair com Ctrl+C; Ctrl+L para limpar o terminal; Tab para completar; <code>ls p*</code>, <code>ls [mg]*</code> e <code>ls [^mg]*</code>; <code>cd ~</code> diretório do usuário; <code>touch</code> cria arquivos.</dd><dt>O que aprendi</dt><dd><code>cd home</code> procura dentro da pasta atual (caminho relativo). <code>cd /home</code> começa na raiz <code>/</code> (caminho absoluto).</dd></dl><ul class="tags"><li>Linux</li><li>Terminal</li><li>Curingas</li></ul>
 <div class="thumbs"><button type="button" class="zoom" aria-label="Ampliar: listagem do /etc"><img src="img/linux-ls-etc-p.webp" data-full="img/linux-ls-etc.webp" alt="Listagem do diretório /etc" width="1146" height="689" loading="lazy" decoding="async"></button><button type="button" class="zoom" aria-label="Ampliar: ls passwd e ls teste"><img src="img/linux-ls-passwd-p.webp" data-full="img/linux-ls-passwd.webp" alt="ls passwd encontrando arquivo e ls teste com erro" width="1028" height="553" loading="lazy" decoding="async"></button><button type="button" class="zoom" aria-label="Ampliar: ls t"><img src="img/linux-ls-t-p.webp" data-full="img/linux-ls-t.webp" alt="Filtrando por letra com ls t" width="1043" height="648" loading="lazy" decoding="async"></button><button type="button" class="zoom" aria-label="Ampliar: Tab mostrando possibilidades"><img src="img/linux-tab-p.webp" data-full="img/linux-tab.webp" alt="Tab duas vezes listando 172 possibilidades" width="1045" height="698" loading="lazy" decoding="async"></button><button type="button" class="zoom" aria-label="Ampliar: cd, pwd e touch"><img src="img/linux-touch-p.webp" data-full="img/linux-touch.webp" alt="Navegação com cd e pwd e criação com touch" width="1016" height="270" loading="lazy" decoding="async"></button></div><a class="more" href="https://github.com/wcarolf/devops-labs/tree/main/linux-fundamentals">Ver anotações e evidências →</a></div></article></div></div></div>
-<div class="folder"><button type="button" class="tab" id="t3" aria-expanded="false" aria-controls="f3"><span class="ico" aria-hidden="true"></span><span class="nm">AWS</span><span class="qt">1 projeto</span><span class="sign" aria-hidden="true">+</span></button>
+<div class="folder"><button type="button" class="tab" id="t3" aria-expanded="false" aria-controls="f3"><span class="ico" aria-hidden="true"></span><span class="nm">AWS</span><span class="qt">1 projeto</span><span class="tools">EC2 · SSH · Ubuntu</span><span class="sign" aria-hidden="true">+</span></button>
 <div class="panel" id="f3" role="region" aria-labelledby="t3"><div class="inner"><article class="mission"><button type="button" class="shot zoom" aria-label="Ampliar: Instância EC2 acessada por SSH"><img src="img/foto6.webp" data-full="img/foto6.webp" alt="Instância EC2 acessada por SSH" width="825" height="1100" loading="lazy" decoding="async"></button><div class="body">
 <p class="kicker">Projeto 04 · concluído em dezembro de 2026</p><h3>Servidor na nuvem AWS EC2</h3>
 <dl><dt>Desafio</dt><dd>Acessar uma máquina remota na nuvem usando chave, sem senha.</dd><dt>Como fiz</dt><dd>Criei uma instância Ubuntu no EC2, converti a chave <code>.pem</code> para <code>.ppk</code> no PuTTYgen e conectei pelo IPv4 público. Depois de testar, desativei e excluí a instância.</dd></dl><ul class="tags"><li>AWS EC2</li><li>SSH</li><li>Ubuntu</li></ul>
 <div class="thumbs"><button type="button" class="zoom" aria-label="Ampliar: Seleção da chave .ppk no PuTTY"><img src="img/foto7-p.webp" data-full="img/foto7.webp" alt="Seleção da chave .ppk no PuTTY" width="825" height="1100" loading="lazy" decoding="async"></button></div><a class="more" href="https://github.com/wcarolf/laboratorio-acesso-remoto-linux-aws#4-aws-ec2-ssh-com-chave-pem--ppk">Ver passo a passo →</a></div></article></div></div></div>
-<div class="folder"><button type="button" class="tab" id="t5" aria-expanded="false" aria-controls="f5"><span class="ico" aria-hidden="true"></span><span class="nm">Git</span><span class="qt">1 projeto</span><span class="sign" aria-hidden="true">+</span></button>
+<div class="folder"><button type="button" class="tab" id="t5" aria-expanded="false" aria-controls="f5"><span class="ico" aria-hidden="true"></span><span class="nm">Git</span><span class="qt">1 projeto</span><span class="tools">Git · GitHub · Branches</span><span class="sign" aria-hidden="true">+</span></button>
 <div class="panel" id="f5" role="region" aria-labelledby="t5"><div class="inner"><article class="mission"><button type="button" class="shot zoom" aria-label="Ampliar: terminal com arquivos no Git"><img src="img/git.webp" data-full="img/git.webp" alt="Terminal mostrando arquivos adicionados no Git" width="750" height="462" loading="lazy" decoding="async"></button><div class="body">
 <p class="kicker">Projeto 05 · estudo e prática · 2026</p><h3>Versionamento com Git e GitHub</h3>
 <dl><dt>Desafio</dt><dd>Entender o fluxo de versionamento: registrar versões, voltar a um ponto anterior e trabalhar sem quebrar o que já funciona.</dd><dt>Como fiz</dt><dd><code>git status</code>, <code>git add</code>, <code>git commit -m</code>, <code>git remote add origin</code> e <code>git push</code>; <code>git reflog</code> e <code>git reset --hard</code> para voltar a um commit; <code>git branch</code>, <code>git checkout</code>, <code>git pull</code> e <code>git merge</code>.</dd><dt>O que aprendi</dt><dd>Cada commit é uma versão do projeto. A <code>main</code> guarda o que já funciona, e os testes ficam em outras branches.</dd></dl><ul class="tags"><li>Git</li><li>GitHub</li><li>Branches</li></ul>
@@ -380,12 +381,18 @@ clock();setInterval(clock,1000);
 })();
 </script><dialog id="pm"><button type="button" id="pmx" aria-label="Fechar">×</button><div id="pmc"></div></dialog><script>
 (()=>{const res=['WSL instalado e erro do kernel resolvido.','Erro 404 resolvido e acesso remoto por SSH.','Listagem e filtro de arquivos com curingas.','EC2 acessada com chave e excluída depois do teste.','Do primeiro commit ao merge de branches.'];
-const d=document.getElementById('pm'),box=document.getElementById('pmc');let cur,mark;
+const d=document.getElementById('pm'),box=document.getElementById('pmc');let cur,mark,from,busy;
+// abre crescendo a partir do card e volta para ele, como uma janela
+const anim=back=>{if(document.documentElement.classList.contains('fx-off'))return null;
+ const to=d.getBoundingClientRect(),small={transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`,opacity:.2},big={transform:'none',opacity:1};
+ return d.animate(back?[big,small]:[small,big],{duration:back?240:380,easing:back?'cubic-bezier(.7,0,.84,0)':'cubic-bezier(.1,.9,.2,1)',fill:back?'forwards':'none'})};
+const shut=()=>{if(busy)return;busy=true;d.classList.remove('in');const a=anim(true);if(!a)return d.close();a.onfinish=()=>{d.close();a.cancel()}};
+d.addEventListener('cancel',e=>{e.preventDefault();shut()});
 document.querySelectorAll('.folder .mission').forEach((m,i)=>{m.tabIndex=0;
  m.querySelector('h3').insertAdjacentHTML('afterend','<p class="res">'+res[i]+'</p>');
  m.querySelector('.body').insertAdjacentHTML('beforeend','<span class="see">Ver detalhes →</span>');
- const open=e=>{if(d.contains(m))return;e.preventDefault();e.stopPropagation();cur=m;mark=document.createComment('');m.replaceWith(mark);m.style.transform='';box.append(m);d.showModal();d.scrollTop=0};
+ const open=e=>{if(d.contains(m))return;e.preventDefault();e.stopPropagation();cur=m;mark=document.createComment('');m.replaceWith(mark);m.style.transform='';box.append(m);from=m.getBoundingClientRect();busy=false;d.showModal();d.scrollTop=0;d.classList.add('in');anim(false)};
  m.addEventListener('click',open,true);m.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===m)open(e)})});
 d.addEventListener('close',()=>{if(cur){mark.replaceWith(cur);cur=null}});
-document.getElementById('pmx').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});})();
+document.getElementById('pmx').onclick=shut;d.addEventListener('click',e=>{if(e.target===d)shut()});})();
 </script></body></html>
