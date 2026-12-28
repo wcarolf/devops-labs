@@ -136,8 +136,7 @@ footer{padding-bottom:110px}
 .grid>.folder:not(.soon){display:contents}
 .grid .folder .panel{grid-column:1/-1;order:1}
 .grid{row-gap:0}.grid .tab{margin-bottom:12px}
-.grid .folder .panel{display:none;transition:none}
-.grid .folder.open .panel{display:grid;grid-template-rows:1fr;visibility:visible}
+
 .grid .folder.open .tab{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 10px 30px rgba(252,238,10,.18)}
 .folder .mission{opacity:1!important}
 .soon{opacity:.45}.soon .tab{cursor:default;border-style:dashed}
@@ -411,13 +410,4 @@ document.querySelectorAll('.folder .mission').forEach((m,i)=>{m.tabIndex=0;
  m.addEventListener('click',open,true);m.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===m)open(e)})});
 d.addEventListener('close',()=>{if(cur){mark.replaceWith(cur);cur=null}});
 document.getElementById('pmx').onclick=shut;d.addEventListener('click',e=>{if(e.target===d)shut()});})();
-</script><script>
-// troca de pasta: a área muda de altura devagar e os cards entram em sequência
-(()=>{const g=document.querySelector('#missoes .grid');let h0;
-g.querySelectorAll('button.tab').forEach(t=>{
- t.addEventListener('click',()=>{h0=g.offsetHeight},true);
- t.addEventListener('click',()=>{if(document.documentElement.classList.contains('fx-off'))return;
-  const h1=g.offsetHeight,ease='cubic-bezier(.05,.7,.1,1)';
-  if(h0!==h1){g.style.overflow='clip';g.animate([{height:h0+'px'},{height:h1+'px'}],{duration:520,easing:ease}).onfinish=()=>g.style.overflow=''}
-  g.querySelectorAll('.folder.open .mission').forEach((m,i)=>m.animate([{opacity:0,transform:'translateY(18px) scale(.95)'},{opacity:1,transform:'none'}],{duration:460,delay:90+i*70,easing:ease,fill:'backwards'}))})})})();
 </script></body></html>
