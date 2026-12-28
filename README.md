@@ -30,6 +30,16 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 - [`aws-ec2/`](aws-ec2/) — instância Ubuntu na AWS acessada via SSH
 - [`docs/`](docs/) — site do portfólio
 
+## Git e GitHub
+
+Versionamento praticado: `status`, `add`, `commit`, `push`, `reflog`, `reset`, `branch`, `checkout`, `pull` e `merge`.
+
+## Certificados (DIO, 2026)
+
+- Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes
+- Introdução à Engenharia de Prompts
+- Aplicações Práticas da Inteligência Artificial
+
 ## Laboratório completo
 
 - [Acesso remoto Ubuntu Server e AWS EC2](https://github.com/wcarolf/laboratorio-acesso-remoto-linux-aws) — WSL, Ubuntu Server no VirtualBox, OpenSSH e instância EC2 acessada via SSH

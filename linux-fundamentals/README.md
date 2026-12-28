@@ -47,11 +47,11 @@ Laboratório completo: https://github.com/wcarolf/laboratorio-acesso-remoto-linu
 
 ### Evidências da prática
 
-- Listagem do diretório `/etc`: [ls no /etc](https://wcarolf.github.io/devops-labs/)
-- Verificando arquivo existente e inexistente (`ls passwd`, `ls teste`): [ls passwd e teste](https://wcarolf.github.io/devops-labs/)
-- Filtrando por letra inicial (`ls t`): [ls t](https://wcarolf.github.io/devops-labs/)
-- Tab duas vezes listando 172 possibilidades: [tab possibilities](https://wcarolf.github.io/devops-labs/)
-- Navegação com `cd`, `pwd`, `cd ~` e criação de arquivo com `touch arquivo1.txt`: [touch](https://wcarolf.github.io/devops-labs/)
+- Listagem do diretório `/etc`: [ls no /etc](screenshots/ls-etc.jpg)
+- Verificando arquivo existente e inexistente (`ls passwd`, `ls teste`): [ls passwd e teste](screenshots/ls-passwd-teste.jpg)
+- Filtrando por letra inicial (`ls t`): [ls t](screenshots/ls-t.jpg)
+- Tab duas vezes listando 172 possibilidades: [tab possibilities](screenshots/tab-possibilities.jpg)
+- Navegação com `cd`, `pwd`, `cd ~` e criação de arquivo com `touch arquivo1.txt`: [touch](screenshots/touch-arquivo1.png)
 
 _Atualizado conforme avanço nas aulas._
 
