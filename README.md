@@ -32,7 +32,7 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 
 ## Laboratório completo
 
-- [Acesso remoto Linux e AWS](https://github.com/wcarolf/laboratorio-acesso-remoto-linux-aws) — WSL, Ubuntu Server no VirtualBox, OpenSSH e instância EC2 acessada via SSH
+- [Acesso remoto Ubuntu Server e AWS EC2](https://github.com/wcarolf/laboratorio-acesso-remoto-linux-aws) — WSL, Ubuntu Server no VirtualBox, OpenSSH e instância EC2 acessada via SSH
 
 ## Contato
 
