@@ -129,7 +129,7 @@ html.fx-off .pop,html.fx-off #fab{transition:none}
 footer{padding-bottom:110px}
 .pop .note{display:block;margin-top:10px;font-size:.72rem;color:var(--muted)}
 </style><style>
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:start}
 .grid>.folder{margin:0}
 .grid .tab{flex-direction:column;align-items:flex-start;gap:8px;padding:16px;height:100%}
 .grid .nm{margin:0;font-size:1.05rem}.grid .sign{display:none}
@@ -185,6 +185,11 @@ html.fx-off #pm[open]{animation:none}
 <p class="kicker">Projeto 04 · concluído em dezembro de 2026</p><h3>Servidor na nuvem AWS EC2</h3>
 <dl><dt>Desafio</dt><dd>Acessar uma máquina remota na nuvem usando chave, sem senha.</dd><dt>Como fiz</dt><dd>Criei uma instância Ubuntu no EC2, converti a chave <code>.pem</code> para <code>.ppk</code> no PuTTYgen e conectei pelo IPv4 público. Depois de testar, desativei e excluí a instância.</dd></dl><ul class="tags"><li>AWS EC2</li><li>SSH</li><li>Ubuntu</li></ul>
 <div class="thumbs"><button type="button" class="zoom" aria-label="Ampliar: Seleção da chave .ppk no PuTTY"><img src="img/foto7-p.webp" data-full="img/foto7.webp" alt="Seleção da chave .ppk no PuTTY" width="825" height="1100" loading="lazy" decoding="async"></button></div><a class="more" href="https://github.com/wcarolf/laboratorio-acesso-remoto-linux-aws#4-aws-ec2-ssh-com-chave-pem--ppk">Ver passo a passo →</a></div></article></div></div></div>
+<div class="folder"><button type="button" class="tab" id="t5" aria-expanded="false" aria-controls="f5"><span class="ico" aria-hidden="true"></span><span class="nm">Git</span><span class="qt">1 projeto</span><span class="sign" aria-hidden="true">+</span></button>
+<div class="panel" id="f5" role="region" aria-labelledby="t5"><div class="inner"><article class="mission"><button type="button" class="shot zoom" aria-label="Ampliar: terminal com arquivos no Git"><img src="img/git.webp" data-full="img/git.webp" alt="Terminal mostrando arquivos adicionados no Git" width="750" height="462" loading="lazy" decoding="async"></button><div class="body">
+<p class="kicker">Projeto 05 · estudo e prática · 2026</p><h3>Versionamento com Git e GitHub</h3>
+<dl><dt>Desafio</dt><dd>Entender o fluxo de versionamento: registrar versões, voltar a um ponto anterior e trabalhar sem quebrar o que já funciona.</dd><dt>Como fiz</dt><dd><code>git status</code>, <code>git add</code>, <code>git commit -m</code>, <code>git remote add origin</code> e <code>git push</code>; <code>git reflog</code> e <code>git reset --hard</code> para voltar a um commit; <code>git branch</code>, <code>git checkout</code>, <code>git pull</code> e <code>git merge</code>.</dd><dt>O que aprendi</dt><dd>Cada commit é uma versão do projeto. A <code>main</code> guarda o que já funciona, e os testes ficam em outras branches.</dd></dl><ul class="tags"><li>Git</li><li>GitHub</li><li>Branches</li></ul>
+<a class="more" href="https://www.linkedin.com/feed/update/urn:li:activity:7529637742482427904/">Ver publicação no LinkedIn →</a></div></article></div></div></div>
 <div class="folder soon"><div class="tab"><span class="ico" aria-hidden="true"></span><span class="nm">Docker</span><span class="qt">em breve</span></div></div><div class="folder soon"><div class="tab"><span class="ico" aria-hidden="true"></span><span class="nm">CI/CD</span><span class="qt">em breve</span></div></div><div class="folder soon"><div class="tab"><span class="ico" aria-hidden="true"></span><span class="nm">Kubernetes</span><span class="qt">em breve</span></div></div></div></section>
 <section id="sobre"><h2>Quem sou</h2><div class="about">
 <p>Sou a Ana, curiosa por natureza: não sossego enquanto não entendo como as coisas funcionam por dentro.</p>
@@ -374,7 +379,7 @@ function clock(){
 clock();setInterval(clock,1000);
 })();
 </script><dialog id="pm"><button type="button" id="pmx" aria-label="Fechar">×</button><div id="pmc"></div></dialog><script>
-(()=>{const res=['WSL instalado e erro do kernel resolvido.','Erro 404 resolvido e acesso remoto por SSH.','Listagem e filtro de arquivos com curingas.','EC2 acessada com chave e excluída depois do teste.'];
+(()=>{const res=['WSL instalado e erro do kernel resolvido.','Erro 404 resolvido e acesso remoto por SSH.','Listagem e filtro de arquivos com curingas.','EC2 acessada com chave e excluída depois do teste.','Do primeiro commit ao merge de branches.'];
 const d=document.getElementById('pm'),box=document.getElementById('pmc');let cur,mark;
 document.querySelectorAll('.folder .mission').forEach((m,i)=>{m.tabIndex=0;
  m.querySelector('h3').insertAdjacentHTML('afterend','<p class="res">'+res[i]+'</p>');
