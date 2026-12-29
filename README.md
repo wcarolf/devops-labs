@@ -36,6 +36,10 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 
 Versionamento praticado: `status`, `add`, `commit`, `push`, `reflog`, `reset`, `branch`, `checkout`, `pull` e `merge`.
 
+## SQL e MySQL
+
+Instalação do MySQL Server e do PopSQL, conexão com o banco, tabelas e chaves, e consultas com `SELECT`, `ORDER BY`, `WHERE`, `AND`/`OR`/`NOT`, `IN`, `BETWEEN` e `LIKE`.
+
 ## Certificados (DIO, 2026)
 
 - Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes
