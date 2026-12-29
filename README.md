@@ -1,8 +1,8 @@
 # DevOps Labs
 
-Hands-on labs from my Cloud & DevOps journey — Linux, Python, Docker, Kubernetes and CI/CD.
+Hands-on labs from my Cloud & DevOps journey — Linux, AWS, Git, Python, Docker, Kubernetes and CI/CD.
 
-Laboratórios práticos da minha jornada em Cloud e DevOps, documentando o que estudo, pratico e aprendo no caminho para atuar em Cloud e DevOps.
+Laboratórios práticos da minha jornada em Cloud e DevOps, documentando o que estudo, pratico e aprendo.
 
 **Busco estágio ou vaga júnior em Infraestrutura, Cloud e DevOps.**
 
@@ -17,7 +17,9 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 | Módulo | Status |
 | --- | --- |
 | Linux Fundamentals | Em andamento |
+| AWS Cloud Practitioner | Em andamento |
 | Python Fundamentals | Em andamento (POO) |
+| SQL e MySQL | Em andamento |
 | Docker Fundamentals | Em andamento |
 | CI/CD com GitLab | Em andamento |
 | Kubernetes Fundamentals | Em andamento |
