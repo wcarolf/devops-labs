@@ -1,3 +1,5 @@
+**Escolha o idioma / Choose your language:** 🇧🇷 **Leia em português** (abaixo) · 🇺🇸 [Read in English](README.en.md)
+
 # Estudo complementar: supervisionando um agente de IA
 
 Projeto pessoal | Não é um laboratório de cloud ou DevOps
