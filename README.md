@@ -20,9 +20,9 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 | AWS Cloud Practitioner | Em andamento |
 | Python Fundamentals | Em andamento (POO) |
 | SQL e MySQL | Em andamento |
-| Docker Fundamentals | Em andamento |
-| CI/CD com GitLab | Em andamento |
-| Kubernetes Fundamentals | Em andamento |
+| Docker Fundamentals | Próximo |
+| CI/CD com GitLab | Próximo |
+| Kubernetes Fundamentals | Próximo |
 | GitHub Certification | A iniciar |
 | DevOps Fundamentals | A iniciar |
 
