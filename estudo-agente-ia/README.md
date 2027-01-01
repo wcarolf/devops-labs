@@ -22,7 +22,7 @@ Organizar uma biblioteca pessoal de aproximadamente 2.825 músicas curtidas no S
 
 ## Resultado
 
-Organização concluída, com playlists criadas e preenchidas, revisão da playlist de Pop, remoção de repetidas entre playlists e auditoria final, com acompanhamento humano.
+Organização concluída, com playlists criadas e preenchidas e acompanhamento humano.
 
 Foi uma automação pessoal, não um laboratório de cloud ou DevOps.
 
