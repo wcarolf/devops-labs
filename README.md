@@ -10,7 +10,7 @@ Site do portfólio: https://wcarolf.github.io/devops-labs/
 
 ## Sobre mim
 
-Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São Paulo, com foco em infraestrutura, Linux e computação em nuvem. Estudo para a certificação AWS Cloud Practitioner e faço a formação em DevOps da DIO.
+Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São Paulo, com foco em infraestrutura, Linux e computação em nuvem. Estudo para a certificação AWS Cloud Practitioner e faço a formação em DevOps da DIO. Trabalho com vendas e atendimento ao cliente, incluindo pós-venda e suporte a clientes.
 
 ## Roadmap de estudos
 
