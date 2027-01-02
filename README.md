@@ -31,6 +31,7 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 - [`linux-fundamentals/`](linux-fundamentals/) — notas do módulo de Linux (em andamento)
 - [`aws-ec2/`](aws-ec2/) — instância Ubuntu na AWS acessada via SSH
 - [`estudo-agente-ia/`](estudo-agente-ia/) — estudo complementar: observando um agente de IA
+- [`certificados/`](certificados/) — certificados concluídos, separados por área
 - [`docs/`](docs/) — site do portfólio
 
 ## Git e GitHub
