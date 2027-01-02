@@ -33,6 +33,7 @@ Sou Ana Caroliny Fernandes Machado, estudante de Redes de Computadores em São P
 - [`estudo-agente-ia/`](estudo-agente-ia/) — estudo complementar: observando um agente de IA
 - [`certificados/`](certificados/) — certificados concluídos, separados por área
 - [`docs/`](docs/) — site do portfólio
+- [`tools/csp.py`](tools/csp.py) — atualiza a política de segurança do site
 
 ## Git e GitHub
 
